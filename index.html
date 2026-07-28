@@ -10,14 +10,25 @@
 
 <body>
 
+<nav class="site-nav" aria-label="Portfolio navigation">
+    <a href="#home">Home</a>
+    <a href="#reel">Film</a>
+    <a href="#scripts">Scripts</a>
+    <a href="#theatrics">Theatrics</a>
+    <a href="#skills">Skills</a>
+    <a href="#drone">Drones</a>
+</nav>
+
 <div class="container">
 
-<section class="panel cover">
+<div class="container">
+
+<section class="panel cover" id="home">
     <h1>Grant Penton</h1>
     <p>BFA Film & TV Student at Louisiana State University</p>
 </section>
 
-<section class="panel reel">
+<section class="panel reel" id="reel">
     <div class="film-track">  
         <div class="film-frame">
             <h3>Companion Animal Alliance Advertisement (2025)</h3>
@@ -46,7 +57,7 @@
     </div>
 </section>
 
-<section class="panel scripts">
+<section class="panel scripts" id="scripts">
     <h2>Scripts</h2>
 
     <a href="./pdfs/Documentary Script Earthquake game.pdf" target="_blank">
@@ -63,7 +74,7 @@
 
 </section>
 
-<section class="panel plays">
+<section class="panel plays" id="theatrics">
     <h2>Plays & Productions</h2>
 
     <p class="plays-intro">
@@ -107,7 +118,7 @@
     </div>
 </section>
 
-<section class="panel skills">
+<section class="panel skills" id="skills">
     <h2>Skills</h2>
 
     <div class="skills-grid">
@@ -122,6 +133,8 @@
                 <li>Script Writing</li>
                 <li>Editing</li>
                 <li>Grip & Electric</li>
+                <li>Boom Mic Operation</li>
+                <li>Genie Manlift Operation</li>
             </ul>
         </div>
 
@@ -138,31 +151,119 @@
     </div>
 </section>
 
-<section class="panel current">
-    <h2>Currently Working On</h2>
+<section class="panel drone" id="drone">
+    <h2>Commerical Drone Work</h2>
+        <p class="drone-intro">
+        FAA Part 107 Certified Remote Pilot. In addition to the drone piloting I've done for creative productions
+        as seen in the Films section, I'm also piloting commericially. 
+    </p>
 
-    <div class="current-project">
-        <div class="current-video">
-            <iframe src="https://www.youtube.com/embed/geQhEEwE_RU" 
-        allowfullscreen>
-        </iframe> 
+    <article class="drone-project">
+        <h3>ADA Corridor on Florida Blvd.</h3>
+
+        <div class="drone-carousel">
+            <div class="drone-slides">
+                <img
+                    src="./img/adadrone1.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone2.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone3.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone4.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone5.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone6.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone7.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone8.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone9.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+
+                <img
+                    src="./img/adadrone10.jpeg"
+                    alt="Aerial view of Florida Blvd."
+                    class="drone-slide active"
+                >
+            </div>
+
+            <button
+                class="carousel-button previous"
+                type="button"
+                aria-label="Previous image"
+            >
+                ‹
+            </button>
+
+            <button
+                class="carousel-button next"
+                type="button"
+                aria-label="Next image"
+            >
+                ›
+            </button>
+
+            <div class="carousel-counter">
+                <span class="current-slide">1</span>
+                /
+                <span class="total-slides">3</span>
+            </div>
         </div>
 
-        <div class="current-info">
-            <h3>"Mean Girls" Horror Trailer</h3>
+        <div class="drone-project-info">
+            <p><strong>Role:</strong> FAA Part 107 Drone Pilot</p>
+
             <p>
-                A stylized horror reinterpretation of the Mean Girls Musical Movie after being struck by inspiration during a movie date night with my fiancee. 
-                Exploring tension through lighting, pacing, audio, and psychological framing in a fun way.
+                Captured aerial footage for the 2019 ADA Transition Plan of the City of Baton Rouge. 
+                This was done for the Senior Project Manager. 
             </p>
-            <p><strong>Role: </strong>Editor</p>
         </div>
+    </article>
+
     </div>
 </section>
 
 </div>
 
-<div class="nav-arrow left">←</div>
-<div class="nav-arrow right">→</div>
+<div class="nav-arrow up">↑</div>
+<div class="nav-arrow down">↓</div>
 
 <script src="./js/main.js"></script>
 </body>

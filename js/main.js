@@ -1,102 +1,162 @@
 const panels = document.querySelectorAll(".panel");
-const container = document.querySelector(".container");
-const reel = document.querySelector(".reel");
 
-const leftArrow = document.querySelector(".left");
-const rightArrow = document.querySelector(".right");
+const upArrow = document.querySelector(".up");
+const downArrow = document.querySelector(".down");
 
 
-// ===== ACTIVE PANEL OBSERVER =====
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            panels.forEach(p => p.classList.remove("active"));
+// ===== ACTIVE PANEL AND NAV LINK OBSERVER =====
+const navLinks = document.querySelectorAll(".site-nav a");
+
+const observer = new IntersectionObserver(
+    entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            panels.forEach(panel => {
+                panel.classList.remove("active");
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+            });
+
             entry.target.classList.add("active");
-        }
-    });
-}, { threshold: 0.5 });
 
-panels.forEach(panel => observer.observe(panel));
+            const activeLink = document.querySelector(
+                `.site-nav a[href="#${entry.target.id}"]`
+            );
 
-
-// ===== WHEEL SCROLL =====
-window.addEventListener("wheel", e => {
-    e.preventDefault();
-    window.scrollBy({
-        left: e.deltaY * 1.4,
-        behavior: "smooth"
-    });
-}, { passive: false });
-
-
-// ===== SMART PANEL SCROLL =====
-function scrollRight() {
-    const scrollX = window.scrollX;
-
-    const reelStart = reel.offsetLeft;
-    const reelEnd = reel.offsetLeft + reel.scrollWidth - window.innerWidth;
-
-    // If inside reel → scroll within reel first
-    if (scrollX >= reelStart && scrollX < reelEnd - 5) {
-        window.scrollBy({
-            left: window.innerWidth,
-            behavior: "smooth"
+            if (activeLink) {
+                activeLink.classList.add("active");
+            }
         });
-        return;
+    },
+    {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0
     }
+);
 
-    // otherwise go to next panel
-    for (let i = 0; i < panels.length; i++) {
-        if (panels[i].offsetLeft > scrollX + 10) {
-            window.scrollTo({
-                left: panels[i].offsetLeft,
-                behavior: "smooth"
-            });
-            return;
+panels.forEach(panel => {
+    observer.observe(panel);
+});
+
+panels.forEach(panel => {
+    observer.observe(panel);
+});
+
+
+function getCurrentPanelIndex() {
+    const currentScrollPosition = window.scrollY;
+    let closestPanelIndex = 0;
+    let closestDistance = Infinity;
+
+    panels.forEach((panel, index) => {
+        const distance = Math.abs(
+            panel.offsetTop - currentScrollPosition
+        );
+
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            closestPanelIndex = index;
         }
-    }
+    });
+
+    return closestPanelIndex;
 }
 
-function scrollLeft() {
-    const scrollX = window.scrollX;
 
-    const reelStart = reel.offsetLeft;
+// ===== SCROLL DOWN =====
+function scrollDown() {
+    const currentIndex = getCurrentPanelIndex();
+    const nextIndex = currentIndex + 1;
 
-    // If inside reel → scroll within reel first
-    if (scrollX > reelStart + 5 && scrollX <= reel.offsetLeft + reel.scrollWidth) {
-        window.scrollBy({
-            left: -window.innerWidth,
-            behavior: "smooth"
+    if (nextIndex < panels.length) {
+        panels[nextIndex].scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
-        return;
-    }
-
-    // otherwise go to previous panel
-    for (let i = panels.length - 1; i >= 0; i--) {
-        if (panels[i].offsetLeft < scrollX - 10) {
-            window.scrollTo({
-                left: panels[i].offsetLeft,
-                behavior: "smooth"
-            });
-            return;
-        }
     }
 }
 
 
-// ===== ARROWS =====
-rightArrow.onclick = scrollRight;
-leftArrow.onclick = scrollLeft;
+// ===== SCROLL UP =====
+function scrollUp() {
+    const currentIndex = getCurrentPanelIndex();
+    const previousIndex = currentIndex - 1;
+
+    if (previousIndex >= 0) {
+        panels[previousIndex].scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
 
 
-// ===== ARROW VISIBILITY =====
+downArrow.addEventListener("click", scrollDown);
+upArrow.addEventListener("click", scrollUp);
+
+
 function updateArrows() {
-    const maxScroll = container.scrollWidth - window.innerWidth;
-    const scrollX = window.scrollX;
+    const currentIndex = getCurrentPanelIndex();
 
-    leftArrow.style.display = scrollX <= 0 ? "none" : "block";
-    rightArrow.style.display = scrollX >= maxScroll - 2 ? "none" : "block";
+    upArrow.style.display =
+        currentIndex <= 0
+            ? "none"
+            : "block";
+
+    downArrow.style.display =
+        currentIndex >= panels.length - 1
+            ? "none"
+            : "block";
 }
 
 window.addEventListener("scroll", updateArrows);
+window.addEventListener("resize", updateArrows);
+
 updateArrows();
+
+// ===== DRONE IMAGE CAROUSEL =====
+const droneCarousel = document.querySelector(".drone-carousel");
+
+if (droneCarousel) {
+    const slides = droneCarousel.querySelectorAll(".drone-slide");
+    const previousButton = droneCarousel.querySelector(".previous");
+    const nextButton = droneCarousel.querySelector(".next");
+
+    const currentSlideText =
+        droneCarousel.querySelector(".current-slide");
+
+    const totalSlidesText =
+        droneCarousel.querySelector(".total-slides");
+
+    let currentIndex = 0;
+
+    totalSlidesText.textContent = slides.length;
+
+    function showSlide(index) {
+        slides.forEach(slide => {
+            slide.classList.remove("active");
+        });
+
+        slides[index].classList.add("active");
+        currentSlideText.textContent = index + 1;
+    }
+
+    nextButton.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+    });
+
+    previousButton.addEventListener("click", () => {
+        currentIndex =
+            (currentIndex - 1 + slides.length) % slides.length;
+
+        showSlide(currentIndex);
+    });
+
+    showSlide(currentIndex);
+}
