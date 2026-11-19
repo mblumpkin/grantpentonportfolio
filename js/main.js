@@ -43,10 +43,6 @@ panels.forEach(panel => {
     observer.observe(panel);
 });
 
-panels.forEach(panel => {
-    observer.observe(panel);
-});
-
 
 function getCurrentPanelIndex() {
     const currentScrollPosition = window.scrollY;
